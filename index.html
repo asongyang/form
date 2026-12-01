@@ -41,8 +41,58 @@
       color: #596579;
     }
 
+    .field-list {
+      margin-left: 4px;
+      padding-left: 34px;
+      counter-reset: form-step;
+    }
+
     .field {
+      position: relative;
       margin-bottom: 18px;
+      counter-increment: form-step;
+    }
+
+    .field::before {
+      position: absolute;
+      top: -1px;
+      left: -34px;
+      z-index: 1;
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border: 2px solid #cbd3df;
+      border-radius: 50%;
+      background: #fff;
+      color: #596579;
+      content: counter(form-step);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field::after {
+      position: absolute;
+      top: 24px;
+      bottom: -18px;
+      left: -23px;
+      border-left: 2px solid #cbd3df;
+      content: "";
+    }
+
+    .field:last-child::after {
+      display: none;
+    }
+
+    .field.is-complete::before {
+      border-color: #078b58;
+      background: #078b58;
+      color: #fff;
+      content: "✓";
+    }
+
+    .field.is-complete::after {
+      border-color: #078b58;
     }
 
     label {
@@ -64,7 +114,7 @@
     input:focus,
     textarea:focus {
       border-color: #2563eb;
-      outline: 3px solid rgba(37, 99, 235, 0.15);
+      outline: none;
     }
 
     textarea {
@@ -74,7 +124,7 @@
 
     button {
       width: 100%;
-      padding: 12px 16px;
+      padding: 10px 16px;
       border: 0;
       border-radius: 3px;
       background: #1d4ed8;
@@ -181,6 +231,14 @@
       main {
         padding: 22px 18px;
       }
+
+      .field::before {
+        left: -42px;
+      }
+
+      .field::after {
+        left: -31px;
+      }
     }
   </style>
 </head>
@@ -190,6 +248,7 @@
     <p class="intro">ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບຖ້ວນ ແລ້ວກົດສົ່ງຄໍາຮ້ອງ.</p>
 
     <form id="application-form">
+      <div class="field-list">
       <div class="field">
         <label for="company">ຊື່ບໍລິສັດ *</label>
         <input id="company" name="company" autocomplete="organization" required>
@@ -219,6 +278,7 @@
         <label for="details">ລາຍລະອຽດຄໍາຮ້ອງ *</label>
         <textarea id="details" name="details" required></textarea>
       </div>
+      </div>
 
       <button id="submit-button" type="submit">ສົ່ງຄໍາຮ້ອງ</button>
       <p id="status" role="status" aria-live="polite"></p>
@@ -242,6 +302,19 @@
     const statusMessage = document.getElementById("status");
     const successModal = document.getElementById("success-modal");
     const successOkButton = document.getElementById("success-ok");
+    const formFields = Array.from(form.querySelectorAll("input, textarea"));
+
+    function updateFieldCheck(field) {
+      const fieldContainer = field.closest(".field");
+      const isComplete = field.value.trim() !== "" && field.checkValidity();
+      fieldContainer.classList.toggle("is-complete", isComplete);
+    }
+
+    formFields.forEach((field) => {
+      field.addEventListener("input", () => updateFieldCheck(field));
+      field.addEventListener("change", () => updateFieldCheck(field));
+      updateFieldCheck(field);
+    });
 
     function closeSuccessModal() {
       successModal.hidden = true;
@@ -276,6 +349,7 @@
       })
         .then(() => {
           form.reset();
+          formFields.forEach(updateFieldCheck);
           statusMessage.textContent = "";
           successModal.hidden = false;
           document.body.style.overflow = "hidden";

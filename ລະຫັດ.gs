@@ -2,11 +2,17 @@ const SHEET_NAME = "ชีต1";
 const HEADERS = [
   "Timestamp",
   "Company",
+  "Company check",
   "Contact person",
+  "Contact check",
   "Phone",
+  "Phone check",
   "Email",
+  "Email check",
   "Address",
-  "Application details"
+  "Address check",
+  "Application details",
+  "Details check"
 ];
 
 function doGet() {
@@ -50,15 +56,25 @@ function submitApplication(data) {
   try {
     const sheet = getTargetSheet_();
     addHeadersIfEmpty_(sheet);
+    const row = sheet.getLastRow() + 1;
     sheet.appendRow([
       new Date(),
       application.company,
+      "✓",
       application.contact,
+      "✓",
       application.phone,
+      "✓",
       application.email,
+      "✓",
       application.address,
-      application.details
+      "✓",
+      application.details,
+      "✓"
     ]);
+    [3, 5, 7, 9, 11, 13].forEach(function (column) {
+      sheet.getRange(row, column).setHorizontalAlignment("center");
+    });
   } finally {
     lock.releaseLock();
   }
@@ -75,11 +91,17 @@ function testWriteToSheet() {
     sheet.appendRow([
       new Date(),
       "TEST - remove this row",
+      "✓",
       "Apps Script connection test",
+      "✓",
       "",
       "",
       "",
-      "Delete this test row after checking the sheet."
+      "",
+      "",
+      "",
+      "Delete this test row after checking the sheet.",
+      "✓"
     ]);
     console.log("Test row written to sheet: " + sheet.getName());
   } finally {
@@ -102,6 +124,13 @@ function getTargetSheet_() {
 
 function addHeadersIfEmpty_(sheet) {
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+    return;
   }
+
+  if (sheet.getRange(1, 1).getValue() !== "Timestamp") {
+    throw new Error("ແຖວທໍາອິດຂອງ Sheet ຕ້ອງມີຫົວຂໍ້ Timestamp.");
+  }
+
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
 }
