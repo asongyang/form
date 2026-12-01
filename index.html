@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ຟອມຄໍາຮ້ອງຂອງບໍລິສັດ</title>
+  <style>
+    :root {
+      font-family: system-ui, "Noto Sans Lao", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px;
+      border-top: 3px solid #1c0ac1;
+      border-radius: 1px;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(28, 45, 80, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #596579;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd3df;
+      border-radius: 8px;
+      color: inherit;
+      font: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #2563eb;
+      outline: 3px solid rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 3px;
+      background: #1d4ed8;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    #status {
+      min-height: 1.5em;
+      margin: 14px 0 0;
+    }
+
+    #status.error {
+      color: #b42318;
+    }
+
+    #status.success {
+      color: #067647;
+    }
+
+    .success-modal[hidden] {
+      display: none;
+    }
+
+    .success-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(3px);
+    }
+
+    .success-card {
+      width: min(100%, 340px);
+      padding: 28px 24px 24px;
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      animation: popup-in 180ms ease-out;
+    }
+
+    .success-icon {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      margin: -54px auto 10px;
+      place-items: center;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      background: #07cd7a;
+      color: #fff;
+      font-size: 34px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .success-card h2 {
+      margin: 8px 0 10px;
+      color: #555;
+      font-size: 1.5rem;
+      font-weight: 400;
+    }
+
+    .success-card p {
+      margin: 0 0 20px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .success-card button {
+      padding: 10px 16px;
+      border-radius: 3px;
+      background: #07cd7a;
+    }
+
+    @keyframes popup-in {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      main {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ຟອມຄໍາຮ້ອງຂອງບໍລິສັດ</h1>
+    <p class="intro">ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບຖ້ວນ ແລ້ວກົດສົ່ງຄໍາຮ້ອງ.</p>
+
+    <form id="application-form">
+      <div class="field">
+        <label for="company">ຊື່ບໍລິສັດ *</label>
+        <input id="company" name="company" autocomplete="organization" required>
+      </div>
+
+      <div class="field">
+        <label for="contact">ຊື່ຜູ້ຕິດຕໍ່ *</label>
+        <input id="contact" name="contact" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">ເບີໂທ *</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+      </div>
+
+      <div class="field">
+        <label for="email">ອີເມວ *</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="address">ທີ່ຢູ່ *</label>
+        <textarea id="address" name="address" autocomplete="street-address" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="details">ລາຍລະອຽດຄໍາຮ້ອງ *</label>
+        <textarea id="details" name="details" required></textarea>
+      </div>
+
+      <button id="submit-button" type="submit">ສົ່ງຄໍາຮ້ອງ</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <div id="success-modal" class="success-modal" role="dialog" aria-modal="true"
+       aria-labelledby="success-title" aria-describedby="success-message" hidden>
+    <div class="success-card">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 id="success-title">Success</h2>
+      <p id="success-message">ຄໍາຮ້ອງຂອງທ່ານບັນທຶກສໍາເລັດແລ້ວ.</p>
+      <button id="success-ok" type="button">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzPwvCgOJJvNuBC08YAoeZSWM6gIccO7hkDtzdHsoCCW8fq4C8V7CrQiQ8elWSMWg6k/exec";
+    const form = document.getElementById("application-form");
+    const submitButton = document.getElementById("submit-button");
+    const statusMessage = document.getElementById("status");
+    const successModal = document.getElementById("success-modal");
+    const successOkButton = document.getElementById("success-ok");
+
+    function closeSuccessModal() {
+      successModal.hidden = true;
+      document.body.style.overflow = "";
+      submitButton.focus();
+    }
+
+    successOkButton.addEventListener("click", closeSuccessModal);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !successModal.hidden) {
+        closeSuccessModal();
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const application = Object.fromEntries(new FormData(form).entries());
+      submitButton.disabled = true;
+      statusMessage.textContent = "ກໍາລັງສົ່ງ...";
+      statusMessage.className = "";
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(application)
+      })
+        .then(() => {
+          form.reset();
+          statusMessage.textContent = "";
+          successModal.hidden = false;
+          document.body.style.overflow = "hidden";
+          successOkButton.focus();
+        })
+        .catch(() => {
+          statusMessage.textContent = "ສົ່ງບໍ່ສໍາເລັດ. ກະລຸນາກວດອິນເຕີເນັດ ແລະລອງໃໝ່.";
+          statusMessage.className = "error";
+        })
+        .finally(() => {
+          submitButton.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>
