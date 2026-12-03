@@ -152,10 +152,12 @@
       color: #067647;
     }
 
+    .processing-modal[hidden],
     .success-modal[hidden] {
       display: none;
     }
 
+    .processing-modal,
     .success-modal {
       position: fixed;
       inset: 0;
@@ -165,6 +167,16 @@
       padding: 20px;
       background: rgba(0, 0, 0, 0.62);
       backdrop-filter: blur(3px);
+    }
+
+    .processing-spinner {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      border: 5px solid #e5e7eb;
+      border-top-color: #e61717;
+      border-radius: 50%;
+      animation: spin 800ms linear infinite;
     }
 
     .success-card {
@@ -220,6 +232,12 @@
       to {
         opacity: 1;
         transform: scale(1);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
       }
     }
 
@@ -288,6 +306,15 @@
     </form>
   </main>
 
+  <div id="processing-modal" class="processing-modal" role="dialog" aria-modal="true"
+       aria-labelledby="processing-title" aria-describedby="processing-message" hidden>
+    <div class="success-card">
+      <div class="processing-spinner" aria-hidden="true"></div>
+      <h2 id="processing-title">Processing...</h2>
+      <p id="processing-message">ກະລຸນາລໍຖ້າ ກໍາລັງສົ່ງຄໍາຮ້ອງ...</p>
+    </div>
+  </div>
+
   <div id="success-modal" class="success-modal" role="dialog" aria-modal="true"
        aria-labelledby="success-title" aria-describedby="success-message" hidden>
     <div class="success-card">
@@ -303,6 +330,7 @@
     const form = document.getElementById("application-form");
     const submitButton = document.getElementById("submit-button");
     const statusMessage = document.getElementById("status");
+    const processingModal = document.getElementById("processing-modal");
     const successModal = document.getElementById("success-modal");
     const successOkButton = document.getElementById("success-ok");
     const formFields = Array.from(form.querySelectorAll("input, textarea"));
@@ -341,6 +369,8 @@
       submitButton.disabled = true;
       statusMessage.textContent = "ກໍາລັງສົ່ງ...";
       statusMessage.className = "";
+      processingModal.hidden = false;
+      document.body.style.overflow = "hidden";
 
       fetch(SCRIPT_URL, {
         method: "POST",
@@ -354,11 +384,13 @@
           form.reset();
           formFields.forEach(updateFieldCheck);
           statusMessage.textContent = "";
+          processingModal.hidden = true;
           successModal.hidden = false;
-          document.body.style.overflow = "hidden";
           successOkButton.focus();
         })
         .catch(() => {
+          processingModal.hidden = true;
+          document.body.style.overflow = "";
           statusMessage.textContent = "ສົ່ງບໍ່ສໍາເລັດ. ກະລຸນາກວດອິນເຕີເນັດ ແລະລອງໃໝ່.";
           statusMessage.className = "error";
         })
